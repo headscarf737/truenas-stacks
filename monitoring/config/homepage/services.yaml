@@ -249,4 +249,4 @@
 
     - Lurker:
         href: https://lurker.{{HOMEPAGE_VAR_DOMAIN}}
-        icon: mdi-chat-outline
+        icon: lurker
