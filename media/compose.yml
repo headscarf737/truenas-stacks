@@ -30,7 +30,7 @@ services:
       - no-new-privileges:true
 
   configarr:
-    image: ghcr.io/raydak-labs/configarr:1.39.2@sha256:48893921c607e96e40310d3ced50a92584667a84595dc9b782f523d46267f2e7
+    image: ghcr.io/raydak-labs/configarr:1.41.1@sha256:7dcce2a8517f4f9424ce7e198cfd9e3e3779ce499127b8f56668b00f885b9120
     container_name: configarr
     depends_on:
       gluetun:
