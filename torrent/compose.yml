@@ -90,7 +90,7 @@ services:
       - no-new-privileges:true
 
   qbittorrent:
-    image: ghcr.io/hotio/qbittorrent:release-v5.3.1@sha256:77ee95229e046c9046af8745f3c4445c62c3863ff8813e19f286056fd0b32dd9
+    image: ghcr.io/hotio/qbittorrent:release-v5.3.1@sha256:3fd8383bff259c2de092a7a6472f17ca84c9eda92da55539ef7c66946ea07bd0
     container_name: qbittorrent
     volumes:
       - ${MEDIA_FOLDER}/torrent:/data/torrent
