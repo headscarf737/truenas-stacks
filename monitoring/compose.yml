@@ -82,7 +82,7 @@ services:
       - no-new-privileges:true
 
   dozzle:
-    image: ghcr.io/amir20/dozzle:v11.5.0@sha256:74600d62dd73a72a5d36fbd0c98af649203df921d74310b7ed383ef63392358e
+    image: ghcr.io/amir20/dozzle:v11.6.1@sha256:9acf3d1fbaa75807432d9c88a66f237b276e587cf02d6b0bcb7cfa8df569f56d
     container_name: dozzle
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
