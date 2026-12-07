@@ -123,7 +123,7 @@ services:
       - no-new-privileges:true
 
   lurker:
-    image: ghcr.io/amiantos/lurker:2.8.0@sha256:5af07801a9567d700a708d1397c8442bde82f025dafb5d34030e81c3dec62868
+    image: ghcr.io/amiantos/lurker:2.8.2@sha256:ea9cd185d2eb1f985435c4b4c5d7001b3899185b9cb0d3ddd12510aba0859538
     container_name: lurker
     depends_on:
       gluetun:
