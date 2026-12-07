@@ -27,12 +27,20 @@ x-media-management: &media_management
   downloadPropersAndRepacks: doNotPrefer
   copyUsingHardlinks: true
 
+x-ui-config: &ui_config
+  firstDayOfWeek: 1 # Monday
+  calendarWeekColumnHeader: "ddd DD/MM"
+  shortDateFormat: "DD/MM/YYYY"
+  longDateFormat: "dddd, D MMMM YYYY"
+  timeFormat: "HH:mm"
+
 sonarr:
   fhd:
     base_url: http://media:8989
     api_key: !env SONARR_API_KEY
 
     media_management: *media_management
+    ui_config: *ui_config
 
     download_clients:
       data:
@@ -161,6 +169,7 @@ sonarr:
     api_key: !env SONARR_UHD_API_KEY
 
     media_management: *media_management
+    ui_config: *ui_config
 
     download_clients:
       data:
@@ -282,6 +291,7 @@ radarr:
     api_key: !env RADARR_API_KEY
 
     media_management: *media_management
+    ui_config: *ui_config
 
     download_clients:
       data:
@@ -413,6 +423,7 @@ radarr:
     api_key: !env RADARR_UHD_API_KEY
 
     media_management: *media_management
+    ui_config: *ui_config
 
     download_clients:
       data:
@@ -544,6 +555,7 @@ whisparr:
     api_key: !env WHISPARR_API_KEY
 
     media_management: *media_management
+    ui_config: *ui_config
 
     download_clients:
       data:
