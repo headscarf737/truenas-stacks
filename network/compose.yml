@@ -74,7 +74,7 @@ services:
       - no-new-privileges:true
 
   traefik:
-    image: ghcr.io/traefik/traefik:v3.8.0@sha256:cd3078e07dfe0c551b1df6fca2697c52f35da0a18c7bd81da4d3b1f012405098
+    image: ghcr.io/traefik/traefik:v3.8.2@sha256:72627d0bb6cf903d5bf83bc5c7ed623172b1d1abc3dd750cc00fb8f6890fe531
     container_name: traefik
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
