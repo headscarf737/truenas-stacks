@@ -362,7 +362,7 @@ services:
       - no-new-privileges:true
 
   stash:
-    image: ghcr.io/hotio/stash:release-v0.32.0@sha256:f0b12aac6819843521c976166d82ba45d1304119a5dbd2e2437b51abce27d42d
+    image: ghcr.io/hotio/stash:release-v0.32.1@sha256:8e9903a7d5f43ea8cf80f66adbc86d57549b776125bc37f162fa0f67f5b3a83b
     container_name: stash
     depends_on:
       gluetun:
