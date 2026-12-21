@@ -55,6 +55,24 @@ services:
     environment:
       TZ: Europe/Berlin
       IMMICH_TRUSTED_PROXIES: 172.31.255.254/32,fdd0:0:0:1000::fe/128
+      IMMICH_CONFIG_SERVER_EXTERNAL_DOMAIN: https://immich.${DOMAIN}
+      IMMICH_CONFIG_FFMPEG_TRANSCODE: disabled
+      IMMICH_CONFIG_FFMPEG_REALTIME_ENABLED: "false"
+      IMMICH_CONFIG_MACHINE_LEARNING_CLIP_MODEL_NAME: ViT-B-16-SigLIP__webli
+      IMMICH_CONFIG_MACHINE_LEARNING_OCR_MODEL_NAME: LATIN__PP-OCRv5_mobile
+      # Authelia client credentials and login methods are managed in the Immich web UI.
+      IMMICH_CONFIG_OAUTH_ISSUER_URL: https://auth.${DOMAIN}
+      IMMICH_CONFIG_OAUTH_TOKEN_ENDPOINT_AUTH_METHOD: client_secret_post
+      IMMICH_CONFIG_OAUTH_SCOPE: openid email profile groups immich_scope
+      IMMICH_CONFIG_OAUTH_SIGNING_ALGORITHM: RS256
+      IMMICH_CONFIG_OAUTH_PROFILE_SIGNING_ALGORITHM: RS256
+      IMMICH_CONFIG_OAUTH_STORAGE_LABEL_CLAIM: preferred_username
+      IMMICH_CONFIG_OAUTH_ROLE_CLAIM: groups
+      IMMICH_CONFIG_OAUTH_STORAGE_QUOTA_CLAIM: immich-quota
+      IMMICH_CONFIG_OAUTH_DEFAULT_STORAGE_QUOTA: "null"
+      IMMICH_CONFIG_OAUTH_AUTO_REGISTER: "true"
+      IMMICH_CONFIG_OAUTH_AUTO_LAUNCH: "true"
+      IMMICH_CONFIG_OAUTH_MOBILE_OVERRIDE_ENABLED: "false"
     env_file:
       - .env
     networks:
