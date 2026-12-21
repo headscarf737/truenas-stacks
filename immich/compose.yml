@@ -2,7 +2,7 @@ name: immich
 
 services:
   database:
-    image: ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0@sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23
+    image: ghcr.io/immich-app/postgres:19-vectorchord1.5.0@sha256:a1c18549fff597b92a7b7dbe25aac3f0a284195b2ca49d89a5fb15a1a226e0c3
     container_name: immich_postgres
     volumes:
       - ${APPS_FOLDER}/immich/db:/var/lib/postgresql/data
@@ -31,7 +31,6 @@ services:
       - ${APPS_FOLDER}/immich/model-config:/.config
     environment:
       TZ: Europe/Berlin
-      MACHINE_LEARNING_MODEL_REVISION: v2
     networks:
       immich:
     restart: unless-stopped
@@ -45,10 +44,13 @@ services:
     image: ghcr.io/immich-app/immich-server:v4.0.0@sha256:88829492f94adbfd74200408039fb0be870ebeff1c374976a55a8bfdc7f90ed0
     container_name: immich_server
     depends_on:
-      - database
-      - redis
+      database:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
     volumes:
       - /etc/localtime:/etc/localtime:ro
+      - ${APPS_FOLDER}/immich/server-cache:/cache
       - ${CONTENT_FOLDER}/images:/data
     environment:
       TZ: Europe/Berlin
@@ -84,7 +86,8 @@ services:
       immich_internal:
     restart: unless-stopped
     healthcheck:
-      test: ["CMD-SHELL", "redis-cli ping || exit 1"]
+      test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]
+      start_period: 30s
     security_opt:
       - no-new-privileges:true
 

@@ -63,6 +63,7 @@ git config --global --add safe.directory /mnt/apps/docker/stacks
 - `immich/model-cache`
 - `immich/model-dotcache`
 - `immich/model-config`
+- `immich/server-cache`
 
 ### Media
 
@@ -185,6 +186,7 @@ Create `recursive` snapshot tasks:
     - `apps/docker/immich/model-cache`
     - `apps/docker/immich/model-dotcache`
     - `apps/docker/immich/model-config`
+    - `apps/docker/immich/server-cache`
     - `apps/docker/network/traefik/logs`
   - Lifetime: 2 Weeks
   - Schedule: Daily
