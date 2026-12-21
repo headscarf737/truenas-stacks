@@ -222,17 +222,23 @@ Recommended excludes for `/mnt/apps`
 /docker/immich/server-cache/
 /docker/media/bazarr/log/
 /docker/media/configarr/
+/docker/media/jellyfin/.cache/
 /docker/media/jellyfin/cache/
 /docker/media/jellyfin/log/
 /docker/media/{prowlarr,radarr,radarr-uhd,sonarr,sonarr-uhd,whisparr,whisparr2}/{logs,UpdateLogs}/
 /docker/media/{prowlarr,radarr,radarr-uhd,sonarr,sonarr-uhd,whisparr,whisparr2}/logs.db{,-wal,-shm,-journal}
 /docker/media/sabnzbd/logs/
 /docker/media/seerr/logs/
+/docker/media/stash/generated/vtt/
 /docker/media/usenet/
 /docker/monitoring/beszel/beszel_socket/
+/docker/network/dns/cache.bin
+/docker/network/dns/logs/
+/docker/network/dns/stats/
 /docker/network/traefik/logs/
 /docker/nextcloud/logs/
 /docker/nextcloud/redis/redis-session.ini
+/docker/torrent/repollo/logs/
 ```
 
 ## Smb User Shares
