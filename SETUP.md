@@ -61,8 +61,6 @@ git config --global --add safe.directory /mnt/apps/docker/stacks
 
 - `immich/db`
 - `immich/model-cache`
-- `immich/model-dotcache`
-- `immich/model-config`
 - `immich/server-cache`
 
 ### Media
@@ -72,6 +70,7 @@ git config --global --add safe.directory /mnt/apps/docker/stacks
 - `media/configarr`
 - `media/gluetun`
 - `media/jellyfin`
+- `media/jellyfin/cache`
 - `media/lurker`
 - `media/prowlarr`
 - `media/radarr`
@@ -184,10 +183,12 @@ Create `recursive` snapshot tasks:
   - Exclude:
     - `apps/docker/media/usenet`
     - `apps/docker/immich/model-cache`
-    - `apps/docker/immich/model-dotcache`
-    - `apps/docker/immich/model-config`
     - `apps/docker/immich/server-cache`
+    - `apps/docker/media/configarr`
+    - `apps/docker/media/jellyfin/cache`
     - `apps/docker/network/traefik/logs`
+    - `apps/docker/nextcloud/logs`
+    - `apps/docker/nextcloud/redis` ([recreate the session file](nextcloud/SETUP.md#setup-file) after restoring)
   - Lifetime: 2 Weeks
   - Schedule: Daily
 - tank/content
@@ -213,7 +214,26 @@ Set Excludes. If you want to exclude `/mnt/tank/media`, you have to use `/media/
 
 Dry run to see how many files would be included.
 
-See [Snapshots](#snapshots) for recommended excludes.
+Recommended excludes for `/mnt/apps`
+
+```text
+/docker/auth/authelia/logs/
+/docker/immich/model-cache/
+/docker/immich/server-cache/
+/docker/media/bazarr/log/
+/docker/media/configarr/
+/docker/media/jellyfin/cache/
+/docker/media/jellyfin/log/
+/docker/media/{prowlarr,radarr,radarr-uhd,sonarr,sonarr-uhd,whisparr,whisparr2}/{logs,UpdateLogs}/
+/docker/media/{prowlarr,radarr,radarr-uhd,sonarr,sonarr-uhd,whisparr,whisparr2}/logs.db{,-wal,-shm,-journal}
+/docker/media/sabnzbd/logs/
+/docker/media/seerr/logs/
+/docker/media/usenet/
+/docker/monitoring/beszel/beszel_socket/
+/docker/network/traefik/logs/
+/docker/nextcloud/logs/
+/docker/nextcloud/redis/redis-session.ini
+```
 
 ## Smb User Shares
 

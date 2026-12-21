@@ -12,7 +12,6 @@ services:
     volumes:
       - ${MEDIA_FOLDER}/media:/data/media
       - ${APPS_FOLDER}/media/bazarr:/config
-      - ${APPS_FOLDER}/media/usenet:/data/usenet
     environment:
       PUID: 568
       PGID: 568
