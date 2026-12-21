@@ -18,9 +18,15 @@ Generate Keys with:
 openssl rand -hex 32
 ```
 
-## sabnzbd
+## SABnzbd
 
-Edit `${APPS_FOLDER}/media/sabnzbd/sabnzbd.ini` and add `sabnzbd.$DOMAIN` to the host_whitelist
+Edit `${APPS_FOLDER}/media/sabnzbd/sabnzbd.ini`.
+Under `[misc]`, add `sabnzbd.$DOMAIN` to `host_whitelist` and set these values for Traefik.
+
+```ini
+verify_xff_header = 1
+xff_trusted_hosts = 172.31.255.254/32, fdd0:0:0:1000::fe/128
+```
 
 Temporary Download Folder: `/data/usenet/incomplete`
 Completed Download Folder: `/data/usenet/complete`
