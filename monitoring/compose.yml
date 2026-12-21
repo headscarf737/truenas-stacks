@@ -56,7 +56,7 @@ services:
       - no-new-privileges:true
 
   crowdsec-ui:
-    image: ghcr.io/theduffman85/crowdsec-web-ui:2026.12.6@sha256:43649ea0c759b1b6c604abe5caee95c53546a16e6a8483e9508d35d94e97aedc
+    image: ghcr.io/theduffman85/crowdsec-web-ui:2026.12.11@sha256:bb3ef50904a113e350a9b918fecf355300f082309a848625ba55cd9c10377260
     container_name: crowdsec_ui
     volumes:
       - ${APPS_FOLDER}/monitoring/crowdsec:/app/data
