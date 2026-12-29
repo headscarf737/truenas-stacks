@@ -3,7 +3,7 @@ name: media
 services:
   # todo: add bazarr-uhd
   bazarr:
-    image: lscr.io/linuxserver/bazarr:version-v1.6.3@sha256:eadd15749fabef3d6a8e4c65488bf71ee4df82e16c8bc7a030abedb0078d3fdb
+    image: lscr.io/linuxserver/bazarr:version-v1.6.3@sha256:80949d78aac6b9b1fb7a242b480e74b0370a80be966fc14bdd2133ecd93098fa
     container_name: bazarr
     depends_on:
       gluetun:
@@ -95,7 +95,7 @@ services:
       - no-new-privileges:true
 
   jellyfin:
-    image: lscr.io/linuxserver/jellyfin:version-12.4ubu2604@sha256:56ebae1f05cf14eee21da9321bc7e00f68c3522ac47091adb38b6104182710b9
+    image: lscr.io/linuxserver/jellyfin:version-12.4ubu2604@sha256:934dee66596a9e6c81ea838cb9c436ca22f6fa34642c2b87ca1b36c8e975e924
     container_name: jellyfin
     depends_on:
       gluetun:
@@ -247,7 +247,7 @@ services:
       - no-new-privileges:true
 
   sabnzbd:
-    image: lscr.io/linuxserver/sabnzbd:version-5.2.0@sha256:21977cca8cc4a4ff31b0c0ae1469bc31d2c3b4265f9a9ad74186e40c8efde850
+    image: lscr.io/linuxserver/sabnzbd:version-5.2.0@sha256:361b58afad0cd626c467b70ee96380e8d06b7770146d5013271245fa3cc9590a
     container_name: sabnzbd
     depends_on:
       gluetun:
@@ -273,7 +273,7 @@ services:
       - no-new-privileges:true
 
   seerr:
-    image: ghcr.io/hotio/seerr:release-v3.5.2@sha256:97e422638c5e1c8f2d20d644f7052eb5251609d4b8d443729af62c00e389e28a
+    image: ghcr.io/hotio/seerr:release-v3.5.2@sha256:c9dfe0aab635d1af5a5de3ae5dc5d0a654b5c50251ba3acec5a1064566ae7aee
     container_name: seerr
     depends_on:
       gluetun:
@@ -298,7 +298,7 @@ services:
       - no-new-privileges:true
 
   sonarr:
-    image: lscr.io/linuxserver/sonarr:version-4.0.20.3014@sha256:cc6192b35a9e29b784f7ea5f5d0aed048efbecc31289283c502814c51cb56ec7
+    image: lscr.io/linuxserver/sonarr:version-4.0.20.3014@sha256:d6bac2bcea29983e4588289bfcea8264639a7f2fce5d2a71af2c4283c15e9293
     container_name: sonarr
     depends_on:
       gluetun:
@@ -329,7 +329,7 @@ services:
       - no-new-privileges:true
 
   sonarr-uhd:
-    image: lscr.io/linuxserver/sonarr:version-4.0.20.3014@sha256:cc6192b35a9e29b784f7ea5f5d0aed048efbecc31289283c502814c51cb56ec7
+    image: lscr.io/linuxserver/sonarr:version-4.0.20.3014@sha256:d6bac2bcea29983e4588289bfcea8264639a7f2fce5d2a71af2c4283c15e9293
     container_name: sonarr-uhd
     depends_on:
       gluetun:
@@ -361,7 +361,7 @@ services:
       - no-new-privileges:true
 
   stash:
-    image: ghcr.io/hotio/stash:release-v0.32.1@sha256:da3f290fa7b7cca899bcb0b0ec17b34302297bd81f2788572be20ffe4a6f0dc0
+    image: ghcr.io/hotio/stash:release-v0.32.1@sha256:a2abfc51d22ca107d800e9d475dbc19e423e8bcef92de8f357a9fae286affa8d
     container_name: stash
     depends_on:
       gluetun:
@@ -389,7 +389,7 @@ services:
       - no-new-privileges:true
 
   thelounge:
-    image: ghcr.io/lordbex/thelounge:4.9.0@sha256:cc2eddad103cb703fbde1a495c718182250eab241dc587f9157a9c9fc510eae3
+    image: ghcr.io/lordbex/thelounge:4.9.0@sha256:676f0bce87a3b29e797c229b8fbe93de96f6c4f89484a9666c61885b7e43c262
     container_name: thelounge
     depends_on:
       gluetun:
@@ -416,7 +416,7 @@ services:
       - no-new-privileges:true
 
   whisparr:
-    image: ghcr.io/hotio/whisparr:v3-v3.6.5@sha256:5f4037f8d70291043016312495c10e4d328ad406da1a755e4e486c7bdcf5e2fb
+    image: ghcr.io/hotio/whisparr:v3-v3.6.5@sha256:73ac17e4e9e996260818e41121c82402e85a68789b74f318559c75e4e8d37c10
     container_name: whisparr
     depends_on:
       gluetun:
@@ -447,7 +447,7 @@ services:
       - no-new-privileges:true
 
   whisparr2:
-    image: ghcr.io/hotio/whisparr:v2-v2.3.0@sha256:d50d8c27e8f72a5dc041061d56e58282113a1991437939f07c73fbdaa511438e
+    image: ghcr.io/hotio/whisparr:v2-v2.3.0@sha256:cdd8473f1d101eac95a7b93d307be32026b8c899b7dcd8c71cd57b0b16ce7b61
     container_name: whisparr2
     depends_on:
       gluetun:
